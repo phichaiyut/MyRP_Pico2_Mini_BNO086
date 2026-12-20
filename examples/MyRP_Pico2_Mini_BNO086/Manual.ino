@@ -382,6 +382,8 @@
 // ffcmg(speed, cm [, 'p'], dir);         bbcmg(speed, cm [, 'p'], dir);         // ตามระยะ (เร่ง/ผ่อน)
 // ffcmgs(speed, cm [, 'p'], dir);        bbcmgs(speed, cm [, 'p'], dir);        // ตามระยะ (ความเร็วคงที่)
 // fftg(speed, ms [, 'p'], dir);          bbtg(speed, ms [, 'p'], dir);          // ตามเวลา
+// fftimerg(speed, ms [, 'p'], dir);      bbtimerg(speed, ms [, 'p'], dir);      // ชื่อเต็มของ fftg / bbtg
+//     fftimerg(60, 800, 's', DIR_E);   // วิ่ง 0.8 วิ ล็อกทิศ 90 แล้วหยุด
 // ffbg(speed, 'p', dir);                 bbbg(speed, 'p', dir);                 // วิ่งจนเจอเส้น แล้วทำ 'p'
 // RunG(L, R, dir);                       RunGB(L, R, dir);                      // 1 รอบ PID ใช้ใน loop เอง
 // * หัวหุ่นคลาดจากทิศที่ต้องล็อกเกิน 20° → หมุนตั้งลำ (spindir) ให้ก่อนอัตโนมัติ (ยกเว้น RunG / RunGB)

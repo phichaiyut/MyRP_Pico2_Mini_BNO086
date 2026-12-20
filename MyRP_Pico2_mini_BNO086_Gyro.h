@@ -2693,7 +2693,7 @@ void bbcmgs(int Speed, float distance_cm, char select, float dir_deg) {
   bbcmgs(Speed, distance_cm, select);
 }
 
-// ---------- วิ่งตามเวลา ms: fftg(Speed, ms, dir) / fftg(Speed, ms, select, dir) ----------
+// ---------- วิ่งตามเวลา ms: fftg / fftimerg(Speed, ms, dir) / (Speed, ms, select, dir) ----------
 
 template <typename T, typename D, GYRO_DIR_ARGS_OK(T, D)>
 void fftg(int Speed, T totalTime, D dir_deg) {
@@ -2711,6 +2711,27 @@ void bbtg(int Speed, T totalTime, D dir_deg) {
   bbtimerg(Speed, (int)totalTime);
 }
 void bbtg(int Speed, int totalTime, char select, float dir_deg) {
+  setRunDirB(dir_deg);
+  bbtimerg(Speed, totalTime, select);
+}
+
+// ชื่อเต็ม: fftimerg(Speed, ms, dir) / fftimerg(Speed, ms, select, dir) — ทำงานเหมือน fftg
+template <typename T, typename D, GYRO_DIR_ARGS_OK(T, D)>
+void fftimerg(int Speed, T totalTime, D dir_deg) {
+  setRunDir((float)dir_deg);
+  fftimerg(Speed, (int)totalTime);
+}
+void fftimerg(int Speed, int totalTime, char select, float dir_deg) {
+  setRunDir(dir_deg);
+  fftimerg(Speed, totalTime, select);
+}
+
+template <typename T, typename D, GYRO_DIR_ARGS_OK(T, D)>
+void bbtimerg(int Speed, T totalTime, D dir_deg) {
+  setRunDirB((float)dir_deg);
+  bbtimerg(Speed, (int)totalTime);
+}
+void bbtimerg(int Speed, int totalTime, char select, float dir_deg) {
   setRunDirB(dir_deg);
   bbtimerg(Speed, totalTime, select);
 }
